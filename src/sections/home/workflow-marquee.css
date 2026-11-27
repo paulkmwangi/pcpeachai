@@ -1,0 +1,113 @@
+.workflow-marquee {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  margin-top: 1rem;
+  padding: 0.4rem;
+  border: 1px solid var(--showcase-line, #e9e1e7);
+  border-radius: 1rem;
+  background: #faf7fa;
+}
+
+.workflow-marquee__viewport {
+  overflow: hidden;
+  padding-block: 0.2rem;
+  mask-image: linear-gradient(to right, transparent, black 0.8rem, black calc(100% - 0.8rem), transparent);
+}
+
+.workflow-marquee__track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: workflow-marquee-loop 24s linear infinite;
+}
+
+.workflow-marquee[data-paused="true"] .workflow-marquee__track,
+.workflow-marquee[data-visible="false"] .workflow-marquee__track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .workflow-marquee__viewport:hover .workflow-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+.workflow-marquee__items {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: space-around;
+  gap: 0.75rem;
+  margin: 0;
+  padding-inline: 0.375rem;
+  list-style: none;
+}
+
+.workflow-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  min-height: 2.4rem;
+  padding: 0.42rem 0.82rem;
+  border: 1px solid #ede3ee;
+  border-radius: 100px;
+  background: #fff;
+  color: #44364a;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.workflow-marquee__item svg { flex: none; }
+.workflow-marquee__item--peach svg { color: #96523e; }
+.workflow-marquee__item--lilac svg { color: #754994; }
+.workflow-marquee__item--blue svg { color: #48608d; }
+.workflow-marquee__item--green svg { color: #4f755d; }
+
+.workflow-marquee__toggle {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0.4rem;
+  z-index: 1;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid #e8dcea;
+  border-radius: 0.7rem;
+  background: #fff;
+  color: #5c3e66;
+  transform: translateY(-50%);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.workflow-motion-control:not(:focus-visible) {
+  width: 1px;
+  min-height: 0;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.workflow-marquee__toggle:hover,
+.workflow-marquee__toggle[aria-pressed="true"] {
+  background: #eee4f3;
+  color: var(--showcase-ink, #21172b);
+}
+
+@keyframes workflow-marquee-loop {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-marquee__viewport { overflow: visible; mask-image: none; }
+  .workflow-marquee__track { width: auto; min-width: 0; animation: none; }
+  .workflow-marquee__items { flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-start; }
+  .workflow-marquee__items[aria-hidden="true"],
+  .workflow-marquee__toggle { display: none; }
+}

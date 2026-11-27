@@ -1,0 +1,256 @@
+.hero-agent-demo {
+  width: 100%;
+  max-width: 29.5rem;
+  min-width: 0;
+  padding: clamp(0.8rem, 2.6vw, 1.2rem);
+  border: 1px solid #fff;
+  border-radius: 1.45rem;
+  color: #21172b;
+  background: #fffdfa;
+  box-shadow: 0 1.25rem 3.5rem -1.2rem #21172b66, 0 0.25rem 1.2rem #21172b12;
+}
+
+.hero-agent-demo__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hero-agent-demo__mark {
+  display: grid;
+  flex: 0 0 2.45rem;
+  height: 2.45rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  color: #673f60;
+  background: linear-gradient(150deg, #f8ede6, #e9dbf5);
+}
+
+.hero-agent-demo__title {
+  min-width: 0;
+  flex: 1;
+  line-height: 1.2;
+}
+
+.hero-agent-demo__title h2 {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.hero-agent-demo__title p {
+  margin-top: 0.18rem;
+  color: #6e6072;
+  font-size: 0.75rem;
+}
+
+.hero-agent-demo__status {
+  display: inline-flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.37rem 0.55rem;
+  border: 1px solid #e6daeb;
+  border-radius: 999px;
+  color: #604569;
+  background: #f7effa;
+  font-size: 0.75rem;
+  font-weight: 750;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero-agent-demo__status span {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: #875c96;
+}
+
+.hero-agent-demo__status[data-state="complete"] {
+  border-color: #d5e4dc;
+  color: #2f614b;
+  background: #eff7f2;
+}
+
+.hero-agent-demo__status[data-state="complete"] span { background: #3d745d; }
+
+.hero-agent-demo__scenarios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-top: 0.8rem;
+  padding: 0.2rem;
+  border: 1px solid #eee8ec;
+  border-radius: 0.65rem;
+  background: #f7f2f5;
+}
+
+.hero-agent-demo__scenarios button {
+  display: flex;
+  min-width: 0;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  padding: 0.25rem 0.16rem;
+  border: 1px solid transparent;
+  border-radius: 0.49rem;
+  color: #5c4b64;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hero-agent-demo__scenarios button:hover { background: #fdf9fb; }
+
+.hero-agent-demo__scenarios button[aria-pressed="true"] {
+  border-color: #e9dbe9;
+  color: #31223a;
+  background: #fffdfa;
+  box-shadow: 0 1px 2px #21172b0d;
+}
+
+.hero-agent-demo__request {
+  display: grid;
+  min-height: 3.75rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #f1e3dc;
+  border-radius: 0.75rem;
+  background: #fff6ef;
+}
+
+.hero-agent-demo__request > svg {
+  margin-top: 0.14rem;
+  color: #8d573c;
+}
+
+.hero-agent-demo__request p:first-child {
+  margin-bottom: 0.14rem;
+  color: #755449;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hero-agent-demo__request p:last-child {
+  font-size: 0.89rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.hero-agent-demo__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0.7rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-agent-demo__steps li {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.34rem;
+  color: #77677b;
+  font-size: 0.8125rem;
+  font-weight: 750;
+}
+
+.hero-agent-demo__steps li:not(:last-child)::after {
+  flex: 1 1 auto;
+  margin-inline: 0.15rem;
+  border-top: 1px dashed #d8ccd9;
+  content: "";
+}
+
+.hero-agent-demo__steps li span {
+  display: grid;
+  flex: 0 0 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border: 1px solid #ecdfeb;
+  border-radius: 0.46rem;
+  color: #6a5571;
+  background: #f8f1f8;
+}
+
+.hero-agent-demo__steps li[data-state="active"] { color: #663c76; }
+
+.hero-agent-demo__steps li[data-state="active"] span {
+  border-color: #dcbee7;
+  color: #6a3678;
+  background: #efdcf4;
+}
+
+.hero-agent-demo__steps li[data-state="complete"] { color: #436251; }
+
+.hero-agent-demo__steps li[data-state="complete"] span {
+  border-color: #d9e8de;
+  color: #38634c;
+  background: #edf5f0;
+}
+
+.hero-agent-demo__result {
+  display: grid;
+  min-height: 4.85rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.54rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #ede5f0;
+  border-radius: 0.74rem;
+  color: #613e70;
+  background: #f7f0fa;
+}
+
+.hero-agent-demo__result[data-complete="true"] {
+  border-color: #dce9de;
+  color: #355a46;
+  background: #f0f7ef;
+}
+
+.hero-agent-demo__result > svg { margin-top: 0.05rem; }
+
+.hero-agent-demo__result p:first-child {
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.hero-agent-demo__result p + p {
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.36;
+}
+
+.hero-agent-demo__announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero-agent-demo__spinner { animation: hero-agent-demo-spin 0.9s linear infinite; }
+
+@keyframes hero-agent-demo-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 380px) {
+  .hero-agent-demo__scenarios button svg { display: none; }
+  .hero-agent-demo__result { min-height: 5.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-agent-demo__spinner { animation: none; }
+}

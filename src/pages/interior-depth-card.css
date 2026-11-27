@@ -1,0 +1,80 @@
+.inner-depth-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  perspective: 56rem;
+}
+
+.inner-depth-card__lift {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  transform-style: preserve-3d;
+}
+
+.inner-depth-card__surface {
+  min-width: 0;
+  box-shadow: 0 0.3rem 0 -0.12rem #e8dce9, 0 0.9rem 1.5rem -0.9rem #422b5159, inset 0 1px 0 #fffc;
+  transform-style: preserve-3d;
+}
+
+.inner-depth-card__surface.inner-scope { background: linear-gradient(135deg, #fff8f3, #fff 65%); }
+.inner-depth-card__surface.inner-scope--team { background: linear-gradient(135deg, #f0e6fc, #fbf7ff 75%); }
+.inner-depth-card__surface.inner-principle { background: linear-gradient(145deg, #fff8f4, #fff 72%); }
+.inner-depth-card:nth-child(2) .inner-principle { background: linear-gradient(145deg, #f6efff, #fff 72%); }
+.inner-depth-card:nth-child(3) .inner-principle { background: linear-gradient(145deg, #f1f7f2, #fff 72%); }
+.inner-depth-card:nth-child(3) .inner-principle > .inner-glyph { background: #e0eee4; color: #416452; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .inner-depth-card::before {
+    position: absolute;
+    inset: auto 1.1rem -0.9rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgb(55 27 70 / 26%), transparent 72%);
+    content: "";
+    pointer-events: none;
+    animation: inner-depth-shadow 5.6s ease-in-out infinite paused both;
+    animation-delay: inherit;
+  }
+
+  .inner-depth-card__lift {
+    animation: inner-depth-lift 5.6s ease-in-out infinite paused both;
+    animation-delay: inherit;
+  }
+
+  .inner-depth-card[data-floating="true"]::before,
+  .inner-depth-card[data-floating="true"] > .inner-depth-card__lift {
+    animation-play-state: running;
+  }
+
+  .inner-depth-card:focus-within::before,
+  .inner-depth-card:focus-within > .inner-depth-card__lift {
+    animation-play-state: paused;
+  }
+
+  .inner-depth-card__surface > .inner-glyph {
+    translate: 0 0 0.85rem;
+  }
+
+  .inner-depth-card__surface > .inner-subheading {
+    translate: 0 0 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .inner-depth-card:hover::before,
+  .inner-depth-card:hover > .inner-depth-card__lift {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes inner-depth-lift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateX(0.4deg) rotateY(-0.4deg); }
+  50% { transform: translate3d(0, -0.42rem, 0.14rem) rotateX(1.4deg) rotateY(0.8deg); }
+}
+
+@keyframes inner-depth-shadow {
+  0%, 100% { transform: scale(0.94); opacity: 0.82; }
+  50% { transform: scale(1.11); opacity: 0.48; }
+}

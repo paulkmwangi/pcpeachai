@@ -1,0 +1,9 @@
+.reveal-heading__mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
+}
+
+.reveal-heading__mask > span { display: block; }

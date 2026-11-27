@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+  --color-brand-700: #c2410c;
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Manrope", sans-serif;
+  --shadow-card: 0 18px 55px -28px rgba(15, 23, 42, .28);
+  --shadow-orange: 0 8px 22px -10px rgba(249, 115, 22, .65);
+}
+
+:root { font-family: "DM Sans", sans-serif; color: #21172b; background: #fff; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+.site-container { width: min(100% - 2.5rem, 1160px); margin-inline: auto; }
+.section-space { padding-block: 5.5rem; }
+::selection { background: #ffcab9; color: #21172b; }
+:focus-visible { outline: 2px solid #9366bb; outline-offset: 4px; }
+
+#workflows, #how-it-works, #faq { scroll-margin-top: 5.5rem; }
+
+@media (min-width: 1024px) {
+  .site-container { width: min(100% - 4rem, 1160px); }
+  .section-space { padding-block: 7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
